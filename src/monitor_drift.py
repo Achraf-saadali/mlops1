@@ -5,7 +5,7 @@ from __future__ import annotations
 Script de détection simple de data drift sur les features d’entrée.
 
 
-Ce script :
+Ce script FAIT :
 1. Charge les statistiques d'entraînement (moyenne / écart-type) depuis
    `registry/train_stats.json` (généré par `prepare_data.py`) ;
 2. Charge les requêtes de prédiction récentes depuis `logs/predictions.log`
