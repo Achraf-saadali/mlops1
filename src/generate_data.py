@@ -4,7 +4,8 @@ from typing import Final
 
 import numpy as np
 import pandas as pd
-
+"""
+datset clarification"""
 
 """
 Module de génération d'un dataset synthétique de churn client.
