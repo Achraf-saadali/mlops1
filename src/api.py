@@ -305,3 +305,7 @@ def predict(req: PredictRequest) -> dict[str, Any]:
 
     log_prediction(out)
     return out
+
+
+if __name__ == "__main__":
+    print("Hello main !!!")
