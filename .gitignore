@@ -1,0 +1,75 @@
+
+# =========================
+# Virtual Environments
+# =========================
+venv/
+venv_mlops/
+.venv/
+env/
+ENV/
+
+# =========================
+# Python Cache
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# =========================
+# Compiled Python
+# =========================
+*.so
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Jupyter Notebook
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.swp
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Testing / Coverage
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# =========================
+# ML / MLOps Artifacts
+# =========================
+mlruns/
+wandb/
+mlartifacts/
+outputs/
+*.pkl
+*.joblib
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
