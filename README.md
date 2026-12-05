@@ -83,4 +83,8 @@ python src\rollback.py
 - `reports\` : métriques d’évaluation.
 - `logs\` : journal des prédictions.
 
-Clarification of deployement instructions
+## Déploiement
+
+Un push sur `main` lance une validation, puis une simulation de déploiement
+vers `staging` dans GitHub Actions. Aucun serveur n’est déployé.
+
