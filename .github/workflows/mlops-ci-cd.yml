@@ -44,7 +44,7 @@ jobs:
       - name: Installer les dépendances
         run: |
           python -m pip install --upgrade pip
-          pip install dvc pandas numpy scikit-learn joblib
+          pip install pandas numpy scikit-learn joblib
 
       - name: Vérifier la syntaxe Python
         run: python -m compileall -q src
@@ -75,17 +75,18 @@ jobs:
       - name: Installer les dépendances
         run: |
           python -m pip install --upgrade pip
-          pip install dvc pandas numpy scikit-learn joblib
-
-      - name: Afficher le DAG DVC
-        run: dvc dag
+          pip install pandas numpy scikit-learn joblib
 
       - name: Exécuter le pipeline ML
-        run: dvc repro
+        run: |
+          python src/generate_data.py
+          python src/prepare_data.py
+          python src/train.py
+          python src/evaluate.py
 
       - name: Vérifier le Quality Gate
         env:
-          F1_THRESHOLD: ${{ vars.F1_GATE_THRESHOLD }}
+          F1_THRESHOLD: ${{ vars.F1_GATE_THRESHOLD || '0.70' }}
         run: |
           python - <<'PY'
           import json
@@ -106,6 +107,11 @@ jobs:
 
           print("Quality Gate PASSED")
           PY
+
+      - name: Enregistrer le candidat
+        env:
+          F1_THRESHOLD: ${{ vars.F1_GATE_THRESHOLD || '0.70' }}
+        run: python src/register.py --gate-f1 "$F1_THRESHOLD"
 
       - name: Publier les artefacts ML
         uses: actions/upload-artifact@v4
