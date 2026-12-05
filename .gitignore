@@ -73,3 +73,6 @@ outputs/
 # =========================
 .DS_Store
 Thumbs.db
+/models
+/registry
+/reports

@@ -86,8 +86,5 @@ python src\rollback.py
 - `registry\` : métadonnées et référence du modèle actif.
 - `reports\` : métriques d’évaluation.
 - `logs\` : journal des prédictions.
-<<<<<<< HEAD
 
 Clarification of deployement instructions
-=======
->>>>>>> b33c5d37968c0c1654c0cb6fab33ef13658d5f8e

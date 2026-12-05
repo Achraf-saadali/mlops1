@@ -13,13 +13,15 @@ stages:
     outs:
     - data/processed.csv
   train:
-    cmd: python src/train.py
+    cmd: python src/train.py && python src/evaluate.py && python src/register.py
     deps:
     - data/processed.csv
     - src/pipeline_utils.py
     - src/train.py
+    - src/evaluate.py
+    - src/register.py
     outs:
     - data/splits
-    - models/candidate.joblib
-    - registry/candidate.json
-    - registry/train_stats.json
+    - models
+    - registry
+    - reports
