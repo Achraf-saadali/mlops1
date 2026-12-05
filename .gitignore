@@ -67,6 +67,11 @@ mlartifacts/
 outputs/
 *.pkl
 *.joblib
+data/raw.csv
+data/processed.csv
+data/splits/
+registry/candidate.json
+registry/train_stats.json
 
 # =========================
 # OS Files

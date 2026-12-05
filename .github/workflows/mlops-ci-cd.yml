@@ -83,6 +83,9 @@ jobs:
       - name: Exécuter le pipeline ML
         run: dvc repro
 
+      - name: Évaluer le modèle sur le jeu de test
+        run: python src/evaluate.py
+
       - name: Vérifier le Quality Gate
         env:
           F1_THRESHOLD: ${{ vars.F1_GATE_THRESHOLD }}
