@@ -220,6 +220,7 @@ def compute_numeric_stats(
 
 
 def main() -> None:
+    print("[INFO] Préparation des données en cours")
     if not RAW_PATH.exists():
         raise FileNotFoundError(
             f"Fichier brut introuvable : {RAW_PATH}. "
@@ -249,3 +250,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    
